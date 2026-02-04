@@ -1,0 +1,159 @@
+<link rel="stylesheet" href="Detail.css">
+  <script src="main.js"></script>
+ <div class="taj-img">
+    <img src="ladhak.png" alt="ladhak" class="taj-img">
+  </div>
+<div class="content">
+  <h1>Ladakh</h1>
+
+  <p>
+    Ladakh, often called the “Land of High Passes,” is a stunning region
+    located in northern India. It is known for its dramatic landscapes,
+    mountains, and Buddhist monasteries.
+  </p>
+
+  <p>
+    The region features high-altitude deserts, snow-capped peaks, and
+    crystal-clear lakes such as Pangong Lake and Tso Moriri.
+  </p>
+
+  <p>
+    Ladakh is rich in Tibetan Buddhist culture, with famous monasteries
+    like Hemis, Thiksey, and Diskit.
+  </p>
+
+  <p>
+    Adventure activities such as trekking, biking, and river rafting
+    attract thrill-seekers from around the world.
+  </p>
+
+  <p>
+    The unique culture, festivals, and peaceful environment make Ladakh
+    a truly unforgettable destination.
+  </p>
+
+  <p>
+    The best time to visit Ladakh is from May to September.
+  </p>
+
+ <!-- PAYMENT SECTION -->
+    <section class="payment-section">
+      <h2>Travel Booking & UPI Payment</h2>
+
+      <div class="payment-box">
+
+        <h3>User Details</h3>
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="text" id="upi" placeholder="UPI ID (example@upi)">
+
+        <h3>Travel Details</h3>
+        <input type="text" id="from" placeholder="From Location">
+        <input type="text" id="to" placeholder="To Location" value="Agra">
+
+        <h3>Ticket Type</h3>
+        <select id="ticket">
+          <option value="0">Select Ticket</option>
+          <option value="1100">Indian Visitor – ₹1100</option>
+          <option value="5400">Foreign Visitor – ₹5400</option>
+          <option value="600">Children – ₹600</option>
+        </select>
+
+        <p>
+          Total Amount: <span id="amount">₹0</span>
+        </p>
+
+        <button id="payBtn" type="button">Pay with UPI</button>
+        <!-- OTP BOX -->
+        <div id="otpBox" style="display:none;">
+          <input type="number" id="otpInput" placeholder="Enter OTP">
+          <button onclick="verifyOTP()">Verify OTP</button>
+          
+        </div>
+        <div class="scanner-box">
+  <h3>Scan UPI QR</h3>
+  <div class="qr-box">
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=demo@upi&pn=AgraTravel" alt="UPI QR">
+</div>
+
+
+  <p class="scan-status" id="scanStatus">
+    Point camera at QR code
+  </p>
+</div>
+
+
+      </div>
+    </section>
+
+    <a href="index.html" class="back-btn">⬅ Back</a>
+  </div>
+
+  <!-- ✅ JAVASCRIPT (Exact & Working) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      let generatedOTP = "";
+
+      const payBtn = document.getElementById("payBtn");
+      const ticket = document.getElementById("ticket");
+      const amount = document.getElementById("amount");
+
+      function updateAmount() {
+        amount.textContent = "₹" + Number(ticket.value);
+      }
+
+      ticket.addEventListener("change", updateAmount);
+
+      payBtn.addEventListener("click", function () {
+        if (ticket.value === "0") {
+          alert("Please select a ticket first");
+          return;
+        }
+
+        generatedOTP = Math.floor(100000 + Math.random() * 900000);
+        console.log("OTP:", generatedOTP); // demo purpose
+
+        alert("OTP sent successfully 📩");
+        document.getElementById("otpBox").style.display = "block";
+      });
+
+      window.verifyOTP = function () {
+        const userOTP = document.getElementById("otpInput").value;
+
+        if (userOTP == generatedOTP) {
+          alert("Payment Successful 🎉\nTotal Paid: " + amount.textContent);
+        } else {
+          alert("Invalid OTP ❌");
+        }
+      };
+
+    });
+
+  </script>
+
+  <!-- <script src="https://unpkg.com/html5-qrcode"></script> -->
+
+<script>
+  const statusText = document.getElementById("scanStatus");
+
+  function onScanSuccess(decodedText) {
+    statusText.textContent = "QR Scanned Successfully ✅";
+    console.log("QR Data:", decodedText);
+    html5QrCode.stop();
+  }
+
+  const html5QrCode = new Html5Qrcode("qr-video");
+
+  Html5Qrcode.getCameras().then(cameras => {
+    if (cameras && cameras.length) {
+      html5QrCode.start(
+        cameras[0].id,
+        { fps: 10, qrbox: 180 },
+        onScanSuccess
+      );
+    }
+  }).catch(err => {
+    statusText.textContent = "Camera access denied ❌";
+  });
+</script>
+</div> 
